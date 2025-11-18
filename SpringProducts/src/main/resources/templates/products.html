@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+</head>
+<body>
+<a th:href="@{/create}">Create</a>
+<!--<a href="/create">Create</a>-->
+<table th:unless="${products == null || products.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Manage</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td>
+           <a th:href="@{/detail/{id}(id=${product.id})}">
+               <span th:text="${product.name}"></span>
+           </a>
+        </td>
+        <td>
+            <span th:text="${product.price}"></span>
+        </td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${product.id})}">Edit</a>
+            | <a th:href="@{/delete/{id}(id=${product.id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${products == null || products.isEmpty()}">
+    No Product Found.
+</p>
+</body>
+</html>

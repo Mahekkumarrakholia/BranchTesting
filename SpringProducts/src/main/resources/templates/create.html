@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Product</title>
+</head>
+<body>
+<h1>Create Product</h1>
+<form method="post" th:action="@{/create}">
+    <div>
+        <label>
+            Name: <input th:field="${product.name}" />
+        </label>
+    </div>
+    <div>
+        <label>
+            Price: <input th:field="${product.price}" />
+        </label>
+    </div>
+    <input type="submit" value="Create" />
+</form>
+</body>
+</html>
